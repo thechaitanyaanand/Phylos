@@ -1,0 +1,8 @@
+torch>=2.2.0
+gymnasium>=0.29.0
+numpy>=1.24.0
+pyyaml>=6.0
+pygame>=2.5.0
+einops>=0.7.0
+tqdm>=4.66.0
+pytest>=8.0.0

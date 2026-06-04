@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phylos"
+version = "0.1.0"
+description = "Phylogenetic Hierarchical Yielding Lifelong Ontogenetic System"
+readme = "README.md"
+authors = [
+    { name = "Chaitanya Anand" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "torch>=2.2.0",
+    "gymnasium>=0.29.0",
+    "numpy>=1.24.0",
+    "pyyaml>=6.0",
+    "pygame>=2.5.0",
+    "einops>=0.7.0",
+    "tqdm>=4.66.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["phylos*"]
