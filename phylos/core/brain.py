@@ -43,6 +43,17 @@ class PhylosBrain(nn.Module):
         Dynamically initializes modules. If concrete implementations aren't
         yet imported, placeholders are generated to ensure structural completeness.
         """
+        # Try to import concrete implementations
+        try:
+            from phylos.modules.sensory_cortex import SensoryCortex
+        except ImportError:
+            SensoryCortex = None
+
+        try:
+            from phylos.modules.hippocampus import Hippocampus
+        except ImportError:
+            Hippocampus = None
+
         # Placeholder Module fallback for development
         class PlaceholderModule(BrainModule):
             def __init__(self, name: str, routing_dim: int):
@@ -73,9 +84,57 @@ class PhylosBrain(nn.Module):
                 out = torch.tanh(self.dummy_linear(combined))
                 return ModuleOutput(activations=out)
 
+        # Import concrete modules if they are available
+        try:
+            from phylos.modules.limbic import LimbicSystem
+        except ImportError:
+            LimbicSystem = None
+            
+        try:
+            from phylos.modules.cerebellum import Cerebellum
+        except ImportError:
+            Cerebellum = None
+            
+        try:
+            from phylos.modules.basal_ganglia import BasalGanglia
+        except ImportError:
+            BasalGanglia = None
+            
+        try:
+            from phylos.modules.social_valence import SocialValence
+        except ImportError:
+            SocialValence = None
+
         for name in self.dev_controller.module_list:
-            # We will replace these placeholders as we implement actual modules
-            self.modules_dict[name] = PlaceholderModule(name, self.routing_dim)
+            if name == "sensory_cortex" and SensoryCortex is not None:
+                self.modules_dict[name] = SensoryCortex(name, self.routing_dim, self.genome)
+            elif name == "hippocampus" and Hippocampus is not None:
+                self.modules_dict[name] = Hippocampus(name, self.routing_dim, self.genome)
+            elif name == "limbic" and LimbicSystem is not None:
+                self.modules_dict[name] = LimbicSystem(
+                    name, self.routing_dim, 
+                    drive_count=self.genome.limbic_drive_count, 
+                    learning_rate=self.genome.hebbian_rate
+                )
+            elif name == "cerebellum" and Cerebellum is not None:
+                self.modules_dict[name] = Cerebellum(
+                    name, self.routing_dim, 
+                    expansion_factor=self.genome.cerebellum_granule_expansion, 
+                    learning_rate=self.genome.hebbian_rate
+                )
+            elif name == "basal_ganglia" and BasalGanglia is not None:
+                self.modules_dict[name] = BasalGanglia(
+                    name, self.routing_dim, 
+                    action_dim=11, 
+                    learning_rate=self.genome.hebbian_rate
+                )
+            elif name == "social_valence" and SocialValence is not None:
+                self.modules_dict[name] = SocialValence(
+                    name, self.routing_dim, 
+                    learning_rate=self.genome.hebbian_rate
+                )
+            else:
+                self.modules_dict[name] = PlaceholderModule(name, self.routing_dim)
 
     def register_module(self, name: str, module: BrainModule) -> None:
         """Allows injecting concrete brain module implementations later."""
@@ -104,11 +163,8 @@ class PhylosBrain(nn.Module):
         sensory_module = self.modules_dict["sensory_cortex"]
         
         # Simple dictionary containing inputs
-        module_inputs = {}
-        
         # Place raw input inside sensory_cortex inputs
         # For simplicity, sensory cortex uses "raw" input, other modules receive routed inputs
-        outputs = {}
         
         # We run a loop of routing-activation cycles
         # In a real brain, routing is continuous. We approximate this with 2 passes
@@ -139,8 +195,8 @@ class PhylosBrain(nn.Module):
                     
         # 2. Extract final action from Basal Ganglia (or fallback if not yet active)
         if "basal_ganglia" in active_names:
-            # Basal ganglia acts as our controller action output
-            return activations["basal_ganglia"]
+            # Basal ganglia acts as our controller action output (first 11 dimensions)
+            return activations["basal_ganglia"][:, :11]
         else:
             # Fallback action selection: raw projection of sensory activations
             # Simple motor babbling projected to grid-world action size (e.g. 11 actions)

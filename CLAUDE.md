@@ -18,3 +18,12 @@
 <!-- BRIEFED_GIT_CONTEXT_START -->
 <!-- Bounded Git context log (Briefed CLI auto-updates here) -->
 <!-- BRIEFED_GIT_CONTEXT_END -->
+
+<!-- BRIEFED_START -->
+## [2026-06-04T22:28:39.373Z] b9d72f4f294df1518e412fa8e48868e8c8fe6e9f
+FILES: README.md
+ADDED: Detailed project overview for PHYLOS | Description of 6 brain-mimicking modules (Sensory Cortex, Prefrontal Cortex, Hippocampus, Limbic System, Cerebellum, Basal Ganglia) and Thalamus router | Explanation of 5 core learning mechanisms (local updates, predictive coding, Sinkhorn-Knopp routing, functional EWC, RigL) | Comprehensive project structure | Installation and testing instructions | Integration notes for Briefed CLI and CLAUDE.md
+REMOVED: Brief, high-level project description
+RENAMED:
+DEPS: 109 additions, 2 deletions
+<!-- BRIEFED_END -->
