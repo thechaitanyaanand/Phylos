@@ -1,0 +1,395 @@
+{
+    "generation": 1,
+    "population_size": 2,
+    "crossover_rate": 0.5,
+    "mutation_scale_step": 0.1,
+    "mutation_rate_step": 0.02,
+    "tournament_size": 4,
+    "sigma_share": 2.0,
+    "ancestor_genome": {
+        "genome_id": "ancestor",
+        "sensory_depth": 3,
+        "sensory_width_mult": 1.0,
+        "prefrontal_slots": 4,
+        "prefrontal_horizon": 3,
+        "hippocampus_sparsity_k": 15,
+        "hippocampus_memory_size": 1000,
+        "limbic_drive_count": 3,
+        "cerebellum_granule_expansion": 8,
+        "basal_ganglia_habits": 10,
+        "base_learning_rate": 0.001,
+        "hebbian_rate": 0.01,
+        "target_sparsity": 0.03,
+        "pruning_threshold": 0.005,
+        "router_temperature": 0.2,
+        "growth_rate": 0.05,
+        "critical_period_decay": 0.1,
+        "edge_detector_strength": 1.0,
+        "object_permanence_bias": 0.5,
+        "social_approach_bias": 0.1,
+        "routing_priors": [
+            [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ],
+            [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+            ]
+        ],
+        "mutation_scale": 0.1,
+        "mutation_rate": 0.1
+    },
+    "population": [
+        {
+            "genome_id": "mutant_1738_46942",
+            "sensory_depth": 3,
+            "sensory_width_mult": 1.0,
+            "prefrontal_slots": 4,
+            "prefrontal_horizon": 3,
+            "hippocampus_sparsity_k": 14,
+            "hippocampus_memory_size": 1001,
+            "limbic_drive_count": 3,
+            "cerebellum_granule_expansion": 9,
+            "basal_ganglia_habits": 9,
+            "base_learning_rate": 0.001,
+            "hebbian_rate": 0.015903694086954044,
+            "target_sparsity": 0.03654928547143936,
+            "pruning_threshold": 0.004929186906758696,
+            "router_temperature": 0.2,
+            "growth_rate": 0.05,
+            "critical_period_decay": 0.0987870386261493,
+            "edge_detector_strength": 1.0,
+            "object_permanence_bias": 0.5147247433662414,
+            "social_approach_bias": -0.09296422004699709,
+            "routing_priors": [
+                [
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.6658008575439454,
+                    -0.14590915396924944,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.20556011199951174,
+                    0.030386847257614136,
+                    0.0,
+                    -0.05339474678039551,
+                    0.0,
+                    0.13659539222717285,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    -0.13519247770309448,
+                    0.2805848253065733,
+                    0.13835940221502058,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    -0.1707943916320801,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.1314202125332486,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.4640861499281187,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.21355597254061254,
+                    0.0,
+                    0.0
+                ]
+            ],
+            "mutation_scale": 0.10330761671066285,
+            "mutation_rate": 0.07944564580917358
+        },
+        {
+            "genome_id": "mutant_67674_50292",
+            "sensory_depth": 3,
+            "sensory_width_mult": 1.0,
+            "prefrontal_slots": 4,
+            "prefrontal_horizon": 3,
+            "hippocampus_sparsity_k": 14,
+            "hippocampus_memory_size": 1000,
+            "limbic_drive_count": 3,
+            "cerebellum_granule_expansion": 9,
+            "basal_ganglia_habits": 9,
+            "base_learning_rate": 0.001520580529430749,
+            "hebbian_rate": 0.007748378292173147,
+            "target_sparsity": 0.02711535327608203,
+            "pruning_threshold": 0.004929186906758696,
+            "router_temperature": 0.24668916085460582,
+            "growth_rate": 0.05,
+            "critical_period_decay": 0.0987870386261493,
+            "edge_detector_strength": 1.0,
+            "object_permanence_bias": 0.6185108769439012,
+            "social_approach_bias": -0.09296422004699709,
+            "routing_priors": [
+                [
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.6658008575439454,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.20556011199951174,
+                    0.030386847257614136,
+                    0.0,
+                    -0.05339474678039551,
+                    0.0,
+                    0.13659539222717285,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    -0.13519247770309448,
+                    0.11404032391669718,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    -0.1707943916320801,
+                    -0.12831229330124644,
+                    0.0,
+                    0.0,
+                    0.05302770259910403,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    -0.2616495370864868,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    -0.4810933760790249
+                ]
+            ],
+            "mutation_scale": 0.10087718963623048,
+            "mutation_rate": 0.12415470123291017
+        }
+    ],
+    "archive": {
+        "grid_dims": [
+            5,
+            5
+        ],
+        "bd_ranges": [
+            [
+                0.0,
+                1.0
+            ],
+            [
+                0.0,
+                1.0
+            ]
+        ],
+        "archive": {
+            "0,4": {
+                "genome": {
+                    "genome_id": "mutant_ancestor_75141",
+                    "sensory_depth": 3,
+                    "sensory_width_mult": 1.0,
+                    "prefrontal_slots": 4,
+                    "prefrontal_horizon": 3,
+                    "hippocampus_sparsity_k": 14,
+                    "hippocampus_memory_size": 1000,
+                    "limbic_drive_count": 3,
+                    "cerebellum_granule_expansion": 9,
+                    "basal_ganglia_habits": 9,
+                    "base_learning_rate": 0.001,
+                    "hebbian_rate": 0.007748378292173147,
+                    "target_sparsity": 0.03654928547143936,
+                    "pruning_threshold": 0.004929186906758696,
+                    "router_temperature": 0.2,
+                    "growth_rate": 0.05,
+                    "critical_period_decay": 0.0987870386261493,
+                    "edge_detector_strength": 1.0,
+                    "object_permanence_bias": 0.5147247433662414,
+                    "social_approach_bias": -0.09296422004699709,
+                    "routing_priors": [
+                        [
+                            0.0,
+                            0.0,
+                            0.0,
+                            -0.6658008575439454,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        [
+                            0.20556011199951174,
+                            0.030386847257614136,
+                            0.0,
+                            -0.05339474678039551,
+                            0.0,
+                            0.13659539222717285,
+                            0.0
+                        ],
+                        [
+                            0.0,
+                            0.0,
+                            -0.13519247770309448,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        [
+                            0.0,
+                            -0.1707943916320801,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        [
+                            -0.2616495370864868,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    ],
+                    "mutation_scale": 0.1,
+                    "mutation_rate": 0.1
+                },
+                "objectives": [
+                    20.0,
+                    2.428096076883376
+                ],
+                "bds": [
+                    0.001953125,
+                    0.95
+                ]
+            }
+        }
+    }
+}

@@ -16,12 +16,26 @@ class LLMParent:
     Controls reward shaping, safety override gating, and behavior concept labeling.
     Guidance factors anneal to zero by lifetime step 100K.
     """
-    def __init__(self, model_path: Optional[str] = None, decay_steps: int = 100000):
+    def __init__(
+        self,
+        model_path: Optional[str] = None,
+        decay_steps: int = 100000,
+        api_key: Optional[str] = None,
+        model_name: str = "nvidia/llama-3.1-nemotron-70b-instruct",
+        base_url: str = "https://integrate.api.nvidia.com/v1"
+    ):
         self.model_path = model_path
         self.decay_steps = decay_steps
+        self.api_key = api_key or os.environ.get("NVIDIA_API_KEY")
+        self.model_name = model_name
+        self.base_url = base_url
         self.llm = None
         
-        if Llama is not None and model_path and os.path.exists(model_path):
+        if self.api_key:
+            logger.info(f"Initializing LLM Parent via NVIDIA NIM hosted API using model: {self.model_name}")
+        elif "localhost" in self.base_url or "127.0.0.1" in self.base_url:
+            logger.info(f"Initializing LLM Parent via local Ollama API using model: {self.model_name}")
+        elif Llama is not None and model_path and os.path.exists(model_path):
             try:
                 # Load Gemma GGUF model with 12 layers offloaded to RTX 4060 GPU
                 self.llm = Llama(
@@ -34,7 +48,7 @@ class LLMParent:
             except Exception as e:
                 logger.warning(f"Failed to load LLM model: {e}. Falling back to rule-based mock parent.")
         else:
-            logger.info("Initializing rule-based mock parent (no GGUF model path or llama-cpp-python installed).")
+            logger.info("Initializing rule-based mock parent (no GGUF model path, llama-cpp-python, NVIDIA API key, or local endpoint).")
 
     def get_anneal_factor(self, step: int) -> float:
         """Computes the linear annealing factor decaying to 0 by step 100K."""
@@ -73,7 +87,46 @@ class LLMParent:
         )
         
         raw_guidance = None
-        if self.llm is not None:
+        use_api = False
+        if self.api_key or "localhost" in self.base_url or "127.0.0.1" in self.base_url:
+            use_api = True
+            
+        if use_api:
+            try:
+                import urllib.request
+                import urllib.parse
+                headers = {
+                    "Content-Type": "application/json"
+                }
+                if self.api_key:
+                    headers["Authorization"] = f"Bearer {self.api_key}"
+                data = {
+                    "model": self.model_name,
+                    "messages": [
+                        {"role": "system", "content": "You are a helpful parent guide supervising a learning agent. Respond strictly with a JSON object containing keys: 'reward_shaping' (float), 'safety_gate_override' (bool), and 'concept_label' (string)."},
+                        {"role": "user", "content": prompt}
+                    ],
+                    "max_tokens": 150,
+                    "temperature": 0.2
+                }
+                req = urllib.request.Request(
+                    f"{self.base_url}/chat/completions",
+                    data=json.dumps(data).encode("utf-8"),
+                    headers=headers,
+                    method="POST"
+                )
+                with urllib.request.urlopen(req, timeout=5.0) as response:
+                    res_data = json.loads(response.read().decode("utf-8"))
+                    text = res_data["choices"][0]["message"]["content"].strip()
+                    # Parse JSON
+                    start_idx = text.find("{")
+                    end_idx = text.rfind("}") + 1
+                    if start_idx != -1 and end_idx != -1:
+                        raw_guidance = json.loads(text[start_idx:end_idx])
+            except Exception as e:
+                logger.warning(f"Error during LLM API inference: {e}. Falling back to mock guidance.")
+                
+        elif self.llm is not None:
             try:
                 response = self.llm(
                     f"<system>You are a helpful parent guide supervising a learning agent.</system>\n<user>{prompt}</user>\n<assistant>",

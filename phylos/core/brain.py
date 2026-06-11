@@ -178,7 +178,9 @@ class PhylosBrain(nn.Module):
         # Inject raw sensory input
         activations["sensory_cortex"] = sensory_module({"raw": sensory_input.to(device)}, self.state).activations
         
-        for _ in range(num_routing_passes):
+        last_inputs = {}
+        last_outputs = {}
+        for pass_idx in range(num_routing_passes):
             # Route active activations
             routed = self.router(activations, self.state, self.routing_priors)
             
@@ -188,10 +190,18 @@ class PhylosBrain(nn.Module):
                     # Keep raw input plus routed feedback
                     inputs = routed.get(m, {})
                     inputs["raw"] = sensory_input.to(device)
-                    activations[m] = self.modules_dict[m](inputs, self.state).activations
+                    m_out = self.modules_dict[m](inputs, self.state)
+                    activations[m] = m_out.activations
                 else:
                     inputs = routed.get(m, {})
-                    activations[m] = self.modules_dict[m](inputs, self.state).activations
+                    m_out = self.modules_dict[m](inputs, self.state)
+                    activations[m] = m_out.activations
+                if pass_idx == num_routing_passes - 1:
+                    last_inputs[m] = inputs
+                    last_outputs[m] = m_out
+
+        self.last_inputs = last_inputs
+        self.last_outputs = last_outputs
                     
         # 2. Extract final action from Basal Ganglia (or fallback if not yet active)
         if "basal_ganglia" in active_names:
